@@ -372,3 +372,89 @@
     color: rgb(var(--ink-rgb));
   }
 }
+
+/* ---- Palettes: a second axis beside light and dark (docs/adr/0005).
+
+   A palette repaints the triplets of one mode. The app stamps
+   data-palette="<name>" on <html> next to data-theme="light|dark", so the
+   `dark:` variant, `color-scheme` and every semantic token keep working
+   unchanged. No data-palette attribute is the Pareo palette above. A palette
+   never applies under pro or pro-light: its selectors name light and dark
+   only, and Pro stays monochrome.
+
+   Each palette sets the same triplets as dark and light, plus any status text
+   or chart colour that would lose contrast on its own ground. The same WCAG
+   contract as the Pareo palette holds (asserted in test/). */
+
+/* Christmas: pine ground, snow ink, berry red brand. */
+:root[data-palette="christmas"][data-theme="dark"] {
+  --ink-rgb: 245 241 232;        /* snow                 (#F5F1E8)  */
+  --bg-rgb: 8 24 17;             /* night pine           (#081811)  */
+  --card-rgb: 17 40 29;          /* pine card            (#11281D)  */
+  --surface-rgb: 13 32 23;       /* pine surface         (#0D2017)  */
+  --navy-rgb: 6 18 12;           /* deepest pine         (#06120C)  */
+  --brand-rgb: 226 58 79;        /* berry red            (#E23A4F)  */
+  --brand-ink-rgb: 255 138 150;  /* readable berry       (#FF8A96)  */
+  --brand-tint-ink-rgb: 255 150 160;
+  --brand-solid-rgb: 211 43 64;  /* AA fill under white  (#D32B40)  */
+  --brand-hover-rgb: 190 30 50;
+  --primary-fg-rgb: 255 255 255;
+  --chart-3: hsl(45 90% 58%);    /* gold                            */
+}
+
+:root[data-palette="christmas"][data-theme="light"] {
+  --ink-rgb: 22 42 32;           /* deep pine ink        (#162A20)  */
+  --bg-rgb: 251 248 241;         /* snow cream           (#FBF8F1)  */
+  --card-rgb: 255 255 255;
+  --surface-rgb: 244 239 228;    /* warm paper           (#F4EFE4)  */
+  --navy-rgb: 230 240 232;       /* pine tint            (#E6F0E8)  */
+  --brand-rgb: 196 22 46;        /* holly red            (#C4162E)  */
+  --brand-ink-rgb: 165 14 38;    /* AA on white          (#A50E26)  */
+  --brand-tint-ink-rgb: 140 12 32;
+  --brand-solid-rgb: 186 18 42;  /* AA fill under white  (#BA122A)  */
+  --brand-hover-rgb: 160 14 36;
+  --primary-fg-rgb: 255 255 255;
+  --chart-3: hsl(42 90% 36%);    /* gold                            */
+}
+
+/* Banana: yellow everywhere. Light is a yellow canvas with bee black brand
+   fills and yellow labels; dark is a black canvas with yellow ink and yellow
+   brand fills under black labels. */
+:root[data-palette="banana"][data-theme="dark"] {
+  --ink-rgb: 255 240 140;        /* yellow ink           (#FFF08C)  */
+  --bg-rgb: 20 17 0;             /* bee black            (#141100)  */
+  --card-rgb: 36 31 4;           /* olive card           (#241F04)  */
+  --surface-rgb: 28 24 2;        /*                      (#1C1802)  */
+  --navy-rgb: 14 12 0;           /*                      (#0E0C00)  */
+  --brand-rgb: 255 214 10;       /* banana               (#FFD60A)  */
+  --brand-ink-rgb: 255 224 77;   /*                      (#FFE04D)  */
+  --brand-tint-ink-rgb: 255 232 110;
+  --brand-solid-rgb: 255 214 10;
+  --brand-hover-rgb: 230 192 0;
+  --primary-fg-rgb: 20 17 0;     /* black label on the yellow fill */
+  --chart-3: hsl(280 80% 72%);   /* the amber series would vanish   */
+}
+
+:root[data-palette="banana"][data-theme="light"] {
+  --ink-rgb: 26 20 0;            /* bee black ink        (#1A1400)  */
+  --bg-rgb: 255 236 61;          /* banana canvas        (#FFEC3D)  */
+  --card-rgb: 255 246 150;       /* pale banana          (#FFF696)  */
+  --surface-rgb: 255 228 40;     /*                      (#FFE428)  */
+  --navy-rgb: 250 218 20;        /* ripe banana          (#FADA14)  */
+  --brand-rgb: 40 30 0;          /* bee black            (#281E00)  */
+  --brand-ink-rgb: 90 40 0;      /* burnt brown          (#5A2800)  */
+  --brand-tint-ink-rgb: 60 20 0;
+  --brand-solid-rgb: 40 30 0;
+  --brand-hover-rgb: 70 55 0;
+  --primary-fg-rgb: 255 236 61;  /* yellow label on the black fill */
+  --success-text: hsl(142 76% 22%);
+  --warning-text: hsl(28 95% 24%);
+  --info-text: hsl(217 91% 34%);
+  --chart-2: hsl(190 90% 26%);
+  --chart-3: hsl(280 70% 40%);
+  --chart-4: hsl(142 72% 26%);
+  --chart-5: hsl(330 74% 38%);
+  --chart-6: hsl(217 88% 38%);
+  --chart-warning: hsl(28 95% 28%);
+  --chart-info: hsl(217 91% 34%);
+}

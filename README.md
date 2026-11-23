@@ -11,6 +11,7 @@ The single source of truth for the Pareo design system. One framework-agnostic
 
 - Brand color: violet **#7B5CF5** (`--brand-rgb`), readable accent **#B89CFF** dark / **#6C47B3** light.
 - Full dark (default) + light palette as RGB-channel triplets that flip under `[data-theme="light"]`.
+- Palettes `christmas` and `banana` under `[data-palette]`, each with a light and a dark half.
 - Semantic color tokens (shadcn vocabulary: `--color-background/foreground/card/primary/muted/border/...`).
 - Three-step text hierarchy: `--color-ink` / `--color-ink-soft` / `--color-ink-faint`.
 - Type tokens (IBM Plex Sans / IBM Plex Mono) and radius scale (base + semantic component radii).
@@ -39,6 +40,8 @@ Each app loads the IBM Plex font its own way and exposes the family through
 
 Toggle themes by stamping `data-theme="dark|light|pro"` on `<html>` (see each app's
 no-flash theme script). `:root` carries the dark palette as the no-JS fallback.
+Stamp `data-palette="christmas|banana"` beside it to repaint light and dark in another
+palette (docs/adr/0005); no attribute is the Pareo palette.
 `pro` is white on black for Pareo Pro: the brand is the ink, the primary fill is white
 under a black label (`--primary-fg-rgb`).
 

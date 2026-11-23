@@ -36,6 +36,19 @@ const proLight = block(':root[data-theme="pro-light"]');
 const theme = block('@theme');
 const root = block(':root');
 
+// A palette repaints one mode, so what renders is the mode's tokens with the palette's on top.
+const PALETTES = ['christmas', 'banana'];
+const paletteBlocks = PALETTES.flatMap(palette =>
+  [
+    ['dark', dark],
+    ['light', light],
+  ].map(([mode, base]) => {
+    const own = block(`:root[data-palette="${palette}"][data-theme="${mode}"]`);
+    return [`${palette}-${mode}`, own, { ...base, ...own }];
+  })
+);
+const palettes = paletteBlocks.map(([name, , merged]) => [name, merged]);
+
 /* ---- color math (sRGB → relative luminance → WCAG contrast) ---------------- */
 
 const triplet = (obj, name) => obj[name].split(/\s+/).map(Number); // "10 10 18" -> [10,10,18]
@@ -256,6 +269,7 @@ for (const [name, p] of [
   ['light', light],
   ['pro', pro],
   ['pro-light', proLight],
+  ...palettes,
 ]) {
   const bg = triplet(p, '--bg-rgb');
   const card = triplet(p, '--card-rgb');
@@ -312,7 +326,7 @@ for (const [name, p] of [
   // carries brand-tinted "atmosphere" gradients, so a brand tint sitting inside
   // it composites over a darker, already-brand-tinted surface. Measuring
   // brand-tint-ink against a plain card passes and hides the real failure.
-  const gridAlpha = name === 'light' ? 0.05 : 0.045;
+  const gridAlpha = name.endsWith('light') ? 0.05 : 0.045;
   const bloom = 0.16; // brightest atmosphere ellipse alpha, worst case
   const rail = over(
     triplet(p, '--navy-rgb'),
@@ -376,4 +390,26 @@ test('pro and pro-light carry their own complete chart block', () => {
   ])
     for (const key of keys) assert.ok(key in obj, `${name} lacks ${key}`);
   assert.equal(pro['--chart-1'], 'rgb(var(--ink-rgb))');
+});
+
+test('every palette repaints the full triplet set of its mode', () => {
+  const dk = Object.keys(dark)
+    .filter(k => k.endsWith('-rgb'))
+    .sort();
+  for (const [name, own] of paletteBlocks) {
+    const keys = Object.keys(own)
+      .filter(k => k.endsWith('-rgb'))
+      .sort();
+    assert.deepEqual(keys, dk, `${name} is missing/adding triplets vs dark`);
+    for (const k of keys) {
+      const ch = own[k].split(/\s+/).map(Number);
+      assert.ok(ch.length === 3 && ch.every(c => Number.isInteger(c) && c >= 0 && c <= 255), `${name} ${k}`);
+    }
+  }
+});
+
+test('a palette names light or dark only, so Pro never takes it', () => {
+  for (const m of stripped.matchAll(/([^{}]*)\{/g))
+    if (m[1].includes('data-palette'))
+      assert.match(m[1].trim(), /^:root\[data-palette="[a-z]+"\]\[data-theme="(light|dark)"\]$/);
 });
